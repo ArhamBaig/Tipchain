@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Creator {
+  id        String   @id @default(cuid())
+  address   String   @unique // wallet address
+  displayName String?
+  createdAt DateTime @default(now())
+  tips      Tip[]
+}
+
+model Tip {
+  id        String   @id @default(cuid())
+  from      String   // tipper wallet address
+  amount    Float
+  txHash    String   @unique
+  createdAt DateTime @default(now())
+
+  creatorId String
+  creator   Creator @relation(fields: [creatorId], references: [id])
+}
