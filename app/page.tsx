@@ -1,9 +1,12 @@
+"use client"
 import { WalletConnectButton } from "@/components/wallet-connect-button"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import Link from "next/link"
+import { useAppKit } from "@reown/appkit/react";
 
 export default function HomePage() {
+   const { open } = useAppKit();
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-background/80">
       {/* Navigation */}
@@ -15,6 +18,12 @@ export default function HomePage() {
                 TipChain
               </h1>
             </div>
+               <button
+      onClick={() => open({ view: "Connect", namespace: "eip155" })}
+      className="px-4 py-2 rounded-lg bg-blue-600 text-white"
+    >
+      Connect Wallet
+    </button>
             <WalletConnectButton />
           </div>
         </div>
